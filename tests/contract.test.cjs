@@ -18,7 +18,10 @@ module.exports = ({ test, assert }) => {
     const html = read('index.html'), app = read('app.js'), css = read('styles.css');
     const scripts = [...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(x => x[1]);
     assert.deepEqual(scripts, ['core.js', 'storage.js', 'app.js']);
-    for (const source of [html, app, css, read('core.js'), read('storage.js')]) assert.doesNotMatch(source, /https?:\/\//);
+    // The author credit is the only outside address: a plain link, followed only when someone clicks it.
+    const credit = '<a href="https://d7bots.com/en" rel="author">Donizeti Ferreira</a>';
+    assert.equal(html.split(credit).length, 2);
+    for (const source of [html.replace(credit, ''), app, css, read('core.js'), read('storage.js')]) assert.doesNotMatch(source, /https?:\/\//);
     assert.doesNotMatch(app, /innerHTML|outerHTML|insertAdjacentHTML|eval\(|new Function|fetch\(|XMLHttpRequest|sendBeacon|serviceWorker/);
     assert.match(html, /connect-src 'none'/); assert.match(html, /form-action 'none'/); assert.doesNotMatch(html, /type="module"/);
   });
