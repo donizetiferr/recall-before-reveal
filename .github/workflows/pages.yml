@@ -18,7 +18,7 @@ jobs:
       !github.event.repository.private &&
       (github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
-    runs-on: [self-hosted, netcup-vps]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
       name: github-pages
