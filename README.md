@@ -76,3 +76,8 @@ The guard flag is version-dependent; the first two commands are the portable pro
 - `buildsignal-gates.json`, `docs/`: executable gate references, differentiation, limitations, and review handoff.
 
 MIT licensed. See `LICENSE`.
+
+## Author
+
+Built by [Donizeti Ferreira](https://d7bots.com/en). I keep companies' operations running with software, automation and AI.
+
